@@ -2,6 +2,10 @@
 
 This repo contains a Streamlit stock-analysis app focused on a `Play the Dip` TQQQ strategy and its parameter research tools.
 
+## Hosted Cockpit
+
+The private, mobile-friendly operating cockpit is available at [tqqq-strategy-cockpit.evancgorz.chatgpt.site](https://tqqq-strategy-cockpit.evancgorz.chatgpt.site). It rebuilds the live strategy state from adjusted daily market data and keeps account value, current allocation, and policy preferences on the local device.
+
 ## What It Includes
 
 - `Home`: the main `Play the Dip` dashboard with live `yfinance` data
