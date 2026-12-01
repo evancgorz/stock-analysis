@@ -1,0 +1,2 @@
+# Install from the repository root: python -m pip install -r apps/tqqq-dashboard/requirements.txt
+-e .[app]

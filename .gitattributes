@@ -1,0 +1,6 @@
+# Preserve the bytes recorded in dated research manifests.
+projects/**/artifacts/** -text whitespace=cr-at-eol
+reports/play_the_dip/20*/**/data_snapshot.csv -text whitespace=cr-at-eol
+
+# The exit study records the engine hash from a CRLF checkout.
+src/stock_analysis/strategies/play_the_dip/engine.py text eol=crlf

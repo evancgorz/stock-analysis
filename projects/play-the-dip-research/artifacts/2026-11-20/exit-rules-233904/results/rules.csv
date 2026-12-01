@@ -1,0 +1,9 @@
+policy,mode,trail,fixed_loss,ladder
+Baseline,ath_trailing_close,,,()
+Trend below SMA,trend_failure,,,()
+Sell at first S&P record,sell_at_ath,,,()
+10% trail from fill,ath_trailing_close,0.1,,()
+15% trail from fill,ath_trailing_close,0.15,,()
+20% trail from fill,ath_trailing_close,0.2,,()
+Fixed 15% loss floor,ath_trailing_close,,0.15,()
+Gain ladder,ath_trailing_close,,0.15,"((0.2, 0), (0.35, 0.1), (0.5, 0.25))"

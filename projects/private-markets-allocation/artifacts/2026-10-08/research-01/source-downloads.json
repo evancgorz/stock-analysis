@@ -1,0 +1,34 @@
+[
+  {
+    "file": "stepstone-prospectus.pdf",
+    "url": "https://go.stepstonegroup.com/rs/664-QRQ-541/images/SPRIM_US_Prospectus.pdf",
+    "retrieved_utc": "2026-10-08T15:05:00.870507+00:00",
+    "status": "downloaded",
+    "bytes": 1169089,
+    "sha256": "88fae5144d1074a67daf19ae917b62480b41f335cda7da7939c9667d1bbc135d"
+  },
+  {
+    "file": "stepstone-fact-card.pdf",
+    "url": "https://go.stepstonegroup.com/rs/664-QRQ-541/images/SPRIM_US_Fact_Card.pdf",
+    "retrieved_utc": "2026-10-08T15:05:00.871160+00:00",
+    "status": "downloaded",
+    "bytes": 854511,
+    "sha256": "c3e2d764f0f400c45d19bf2115fe80e96964c36aa5dd746b24df2740fcb2d293"
+  },
+  {
+    "file": "blackrock-fact-sheet.pdf",
+    "url": "https://www.blackrock.com/us/individual/literature/fact-sheet/blackrock-private-investments-fund-fact-sheet.pdf",
+    "retrieved_utc": "2026-10-08T15:05:00.872226+00:00",
+    "status": "downloaded",
+    "bytes": 330535,
+    "sha256": "0a00b07d9dc0594eca1a5de0ea64807987e1345bb6d7b86e26ddbb2641c01833"
+  },
+  {
+    "file": "primark-prospectus.pdf",
+    "url": "https://primarkcapital.com/hubfs/MC%20Website%20Content/ea0298825-01_Primark%20Meketa%20Private%20Equity_486BPOS_Prospectus_WebReady.pdf?hsLang=en",
+    "retrieved_utc": "2026-10-08T15:05:00.873714+00:00",
+    "status": "downloaded",
+    "bytes": 2825206,
+    "sha256": "72a37b86b70a9e6986dab089b9da27c3c35bd69ee413706a9378a58f52ecb88f"
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-11-20T23:26:44.823115+00:00",
+  "strategy_version": "1.0",
+  "session": "2026-11-20",
+  "action": "Hold VOO",
+  "active_asset": "VOO",
+  "target_asset": "VOO",
+  "signal_event": "",
+  "distance_to_sma": -0.05559389848227947,
+  "phase": "Armed for next buy signal",
+  "freshness": {
+    "status": "fresh",
+    "latest_session": "2026-11-20",
+    "expected_session": "2026-11-20",
+    "missing_sessions": [],
+    "message": "Completed session history is present."
+  },
+  "strategy": "play_the_dip",
+  "policy_key": "baseline",
+  "historical": false,
+  "data_source": "Yahoo Finance via yfinance, adjusted daily bars",
+  "source_note": "Source: https://finance.yahoo.com/ (yfinance, auto_adjust=True).",
+  "parameters": {
+    "sma_window": 200,
+    "upper_band": 0.01,
+    "lower_band": -0.01,
+    "trail_pct": 0.1,
+    "exit_mode": "ath_trailing_close",
+    "execution": "next_open",
+    "cost_bps_per_leg": 5.0,
+    "slippage_bps_per_leg": 0.0,
+    "initial_capital": 100000.0,
+    "tqqq_weight": 1.0,
+    "signal_source": "spx_close",
+    "reset_mode": "band",
+    "cooldown_sessions": 5
+  },
+  "timing": "No new model order",
+  "levels": {
+    "signal_close": 15522.2099609375,
+    "sma": 16435.948408203127,
+    "entry": 16600.307892285156,
+    "reset": 16271.588924121095,
+    "trailing_stop": null
+  },
+  "next_trigger": "Enter only after the S&P 500 closes above 16,600.31.",
+  "limitations": [
+    "Actual holdings and fills have not been supplied.",
+    "Research baseline; prospective paper validation remains required.",
+    "Close-confirmed signals assume next-session open execution; gaps and taxes can affect outcomes.",
+    "State is reconstructed from full common adjusted TQQQ/VOO history; earlier signal history is outside this model."
+  ],
+  "changes": [
+    "First saved update for this version, parameter set, and analysis mode."
+  ],
+  "previous_generated_at_utc": null
+}

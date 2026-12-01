@@ -1,0 +1,34 @@
+[
+  {
+    "file": "blackrock-fact-sheet.pdf",
+    "sha256": "0a00b07d9dc0594eca1a5de0ea64807987e1345bb6d7b86e26ddbb2641c01833"
+  },
+  {
+    "file": "parameters.json",
+    "sha256": "3e542e9d82bcadad5fbb5d2c1d129c4934a264249fb574302e5b3f6a788fe26c"
+  },
+  {
+    "file": "primark-prospectus.pdf",
+    "sha256": "72a37b86b70a9e6986dab089b9da27c3c35bd69ee413706a9378a58f52ecb88f"
+  },
+  {
+    "file": "reproduce.py",
+    "sha256": "9aa1d51270b5f8734fde94aca5ecca961dbb81a61db048effaa9389e1778aa74"
+  },
+  {
+    "file": "scenarios.json",
+    "sha256": "5af58ccc3449aa349ca25fdbaa896021822d951e1951b459694f1cbe96277e47"
+  },
+  {
+    "file": "source-downloads.json",
+    "sha256": "1c824b089382b412a147c536190f277518c16bce1dfb4199c7984de89c459abd"
+  },
+  {
+    "file": "stepstone-fact-card.pdf",
+    "sha256": "c3e2d764f0f400c45d19bf2115fe80e96964c36aa5dd746b24df2740fcb2d293"
+  },
+  {
+    "file": "stepstone-prospectus.pdf",
+    "sha256": "88fae5144d1074a67daf19ae917b62480b41f335cda7da7939c9667d1bbc135d"
+  }
+]

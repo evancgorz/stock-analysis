@@ -1,49 +1,64 @@
 # Stock Analysis
 
-This repo contains a Streamlit stock-analysis app focused on a `Play the Dip` TQQQ strategy and its parameter research tools.
+A personal workspace for strategies, stock research, portfolio analysis, and ongoing research projects. Codex chats are the main interface; the existing TQQQ Streamlit dashboard remains available locally.
 
-## Hosted Cockpit
+## Ask in chat
+- "Update Play the Dip."
+- "Compare these strategies over the same periods."
+- "Start a project researching defensive alternatives to VOO."
+- "Continue the volatility-sizing research."
+- "Analyze this stock's valuation and portfolio fit."
 
-The private, mobile-friendly operating cockpit is available at [tqqq-strategy-cockpit.evancgorz.chatgpt.site](https://tqqq-strategy-cockpit.evancgorz.chatgpt.site). It rebuilds the live strategy state from adjusted daily market data and keeps account value, current allocation, and policy preferences on the local device.
+The [workflow catalog](analysis/README.md) defines formats for updates, market reviews, stock research, backtests, comparisons, portfolio exposure, and scenarios. [AGENTS.md](AGENTS.md) gives future chats the workflow. General research uses those documented workflows; the executable update command currently supports Play the Dip.
 
-## What It Includes
+## Layout
+| Location | Purpose |
+| --- | --- |
+| `src/stock_analysis/data/` | Market data and completed-session checks |
+| `src/stock_analysis/research/` | Shared metrics and reusable research tools |
+| `src/stock_analysis/strategies/` | Strategy implementations and specific experiments |
+| `src/stock_analysis/reporting/` | Saved chat reports and recommendation journal |
+| `strategies/` | Canonical rules, validation gates, backlogs |
+| `projects/` | Research questions, experiments, persistent findings |
+| `analysis/` | Workflow catalog and response templates |
+| `reports/` | Existing evidence and dated outputs |
+| `apps/tqqq-dashboard/` | Optional local dashboard |
+| `local/`, `data/` | Private state and local data, excluded from Git |
+| `tests/` | Strategy and workflow verification |
 
-- `Home`: the main `Play the Dip` dashboard with live `yfinance` data
-- `Grid Search`: a research page for sweeping SMA windows and matched `+/-` thresholds
-- persistent UI settings for strategy parameters and page state
-
-## Strategy Summary
-
-The current strategy:
-
-- uses the S&P 500 total-return index (`^SP500TR`) as the regime signal
-- calculates a rolling SMA window
-- enters TQQQ when the S&P 500 rises above the upper threshold relative to its SMA
-- activates a TQQQ close-based trailing exit after a fresh S&P 500 all-time high
-- waits for the S&P 500 to drop below the lower threshold before re-arming the next buy
-- rotates off-regime exposure into `VOO` (the strategy never uses cash)
-
-The research baseline is evaluated against continuous VOO during the same risk-on intervals and includes next-session execution, paired episode ledgers, cost/delay matrices, walk-forward folds, bounded alternatives, and an explicit paper-validation gate.
-
-The latest fixed-rule risk/return comparison is published in [`research_reports/strategy_comparison/strategy_comparison.md`](C:\Github\stock-analysis\research_reports\strategy_comparison\strategy_comparison.md).
-
-## Project Layout
-
-- [`tqqq-dashboard/app.py`](C:\Users\GORCZYNE\OneDrive - Zoetis\Documents\New project\tqqq-dashboard\app.py): app entry point and explicit two-page navigation
-- [`tqqq-dashboard/home_view.py`](C:\Users\GORCZYNE\OneDrive - Zoetis\Documents\New project\tqqq-dashboard\home_view.py): main strategy dashboard
-- [`tqqq-dashboard/grid_search_view.py`](C:\Users\GORCZYNE\OneDrive - Zoetis\Documents\New project\tqqq-dashboard\grid_search_view.py): parameter grid search
-- [`tqqq-dashboard/play_the_dip_logic.py`](C:\Users\GORCZYNE\OneDrive - Zoetis\Documents\New project\tqqq-dashboard\play_the_dip_logic.py): shared backtest logic
-
-## Run Locally
+## Setup
+From the repository root:
 
 ```powershell
-cd "C:\Users\GORCZYNE\OneDrive - Zoetis\Documents\New project\tqqq-dashboard"
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -e .
+python -m stock_analysis update play-the-dip
+python -m stock_analysis project defensive-alternatives --question "Which defensive holdings improve the strategy's risk profile?"
+python -m unittest discover -s tests
 ```
 
-Or use the included launcher:
+Updates use full common TQQQ/VOO history and the latest completed NYSE session. They save Markdown, JSON, parameters, provenance, and input bars under `reports/play_the_dip/<session>/<run>/`. Stale data suppresses confirmed signals. Actual holdings remain unknown unless supplied separately.
+
+Historical analysis with saved bars:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "C:\Users\GORCZYNE\OneDrive - Zoetis\Documents\New project\tqqq-dashboard\run_dashboard.ps1"
+python -m stock_analysis update play-the-dip --snapshot reports/play_the_dip/latest/data_snapshot.csv --end 2026-02-10
 ```
+
+Historical results are labelled and excluded from the live recommendation journal. Default paths resolve from the workspace. Set `STOCK_ANALYSIS_HOME` for a non-editable installation or alternate workspace.
+
+## Existing research
+- [Play the Dip rules](strategies/play_the_dip/SPEC.md) and [validation gate](strategies/play_the_dip/VALIDATION.md)
+- [Existing research project](projects/play-the-dip-research/BRIEF.md)
+- [Baseline evidence](reports/play_the_dip/latest/modeling_report.md)
+- [Fixed-policy comparisons](reports/play_the_dip/strategy_comparison/strategy_comparison.md)
+- [Low-trading comparisons](reports/play_the_dip/low_trade_comparison/low_trade_comparison.md)
+
+Preserved `latest/` and comparison folders contain historical artifacts; their names do not imply fresh data. New updates use dated folders.
+
+## Optional dashboard
+```powershell
+python -m pip install -e '.[app]'
+python -m streamlit run apps/tqqq-dashboard/app.py
+```
+
+See [dashboard instructions](apps/tqqq-dashboard/README.md). No automatic startup/deployment is configured. The separate hosted cockpit remains active pending hosting shutdown; see [hosting status](apps/tqqq-dashboard/HOSTING.md).

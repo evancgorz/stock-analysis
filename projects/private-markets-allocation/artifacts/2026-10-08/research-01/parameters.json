@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-10-08",
+  "revision": "8417a6f252b8706b291419a0c26c6d4c77c356ae",
+  "method_version": "allocation-arithmetic-v1",
+  "private_weight": 0.1,
+  "benchmark_weight": 0.9,
+  "voo_expense_ratio": 0.0003,
+  "illustrative_private_expense_ratio": 0.03,
+  "hypothetical_total_portfolio_dollars": 100000,
+  "benchmark_net_return": 0.08,
+  "sleeve_net_returns": [
+    0.05,
+    0.08,
+    0.11
+  ],
+  "stress_benchmark_net_return": -0.3,
+  "stress_sleeve_net_returns": [
+    -0.1,
+    -0.3,
+    -0.4
+  ],
+  "hybrid_target_private_weight": 0.4,
+  "scope": "One-period weighted net returns; no rebalancing, trading, taxes, cash-flow or prediction model. Expenses illustrated separately and not subtracted twice from net returns."
+}

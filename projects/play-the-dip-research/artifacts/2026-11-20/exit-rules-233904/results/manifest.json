@@ -1,0 +1,136 @@
+{
+  "snapshot": "reports\\play_the_dip\\2026-11-20\\233904-365971\\data_snapshot.csv",
+  "snapshot_sha256": "fb651ad6e183ea092252ca518a1ecf6ed133e786a3f6cb02c4af469bee70b08a",
+  "source": "Yahoo Finance via yfinance, auto_adjust=True",
+  "retrieved_at_utc": "2026-11-20T23:39:04.099157+00:00",
+  "coverage": [
+    "2010-09-09",
+    "2026-11-20"
+  ],
+  "sessions": 4076,
+  "updated_code_revision": "8417a6f252b8706b291419a0c26c6d4c77c356ae",
+  "engine_sha256": "590dfcb1ffe04b066fdea6683d90d864e42d48fed699a312e600efcc46c597d9",
+  "runner_sha256": "b2a5d40003b174238a5ea8d7e10654a6e7f508dd37940ba2f3a503ae4cb9021d",
+  "base_config": {
+    "sma_window": 200,
+    "upper_band": 0.01,
+    "lower_band": -0.01,
+    "trail_pct": 0.1,
+    "exit_mode": "ath_trailing_close",
+    "execution": "next_open",
+    "cost_bps_per_leg": 5.0,
+    "slippage_bps_per_leg": 0.0,
+    "initial_capital": 100000.0,
+    "tqqq_weight": 1.0,
+    "signal_source": "spx_close",
+    "reset_mode": "band",
+    "cooldown_sessions": 5
+  },
+  "executions": [
+    [
+      "next_open",
+      5
+    ],
+    [
+      "next_close",
+      5
+    ],
+    [
+      "next_open",
+      25
+    ]
+  ],
+  "windows": [
+    [
+      "Full",
+      null,
+      null
+    ],
+    [
+      "2016\u20132019",
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    [
+      "2020\u20132022",
+      "2020-01-01",
+      "2022-12-31"
+    ],
+    [
+      "2023\u2013latest",
+      "2023-01-01",
+      null
+    ]
+  ],
+  "policies": {
+    "Baseline": {
+      "mode": "ath_trailing_close",
+      "trail": null,
+      "fixed_loss": null,
+      "ladder": []
+    },
+    "Trend below SMA": {
+      "mode": "trend_failure",
+      "trail": null,
+      "fixed_loss": null,
+      "ladder": []
+    },
+    "Sell at first S&P record": {
+      "mode": "sell_at_ath",
+      "trail": null,
+      "fixed_loss": null,
+      "ladder": []
+    },
+    "10% trail from fill": {
+      "mode": "ath_trailing_close",
+      "trail": 0.1,
+      "fixed_loss": null,
+      "ladder": []
+    },
+    "15% trail from fill": {
+      "mode": "ath_trailing_close",
+      "trail": 0.15,
+      "fixed_loss": null,
+      "ladder": []
+    },
+    "20% trail from fill": {
+      "mode": "ath_trailing_close",
+      "trail": 0.2,
+      "fixed_loss": null,
+      "ladder": []
+    },
+    "Fixed 15% loss floor": {
+      "mode": "ath_trailing_close",
+      "trail": null,
+      "fixed_loss": 0.15,
+      "ladder": []
+    },
+    "Gain ladder": {
+      "mode": "ath_trailing_close",
+      "trail": null,
+      "fixed_loss": 0.15,
+      "ladder": [
+        [
+          0.2,
+          0
+        ],
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.5,
+          0.25
+        ]
+      ]
+    }
+  },
+  "generated_at_utc": "2026-11-20T23:42:09.340842+00:00",
+  "evidence_sha256": {
+    "comparison.csv": "cf4167705f1d59871b3b43b5016ec25c88fa83492211b8aee0d05fdee13bbdcd",
+    "episode_ledger.csv": "9188e78be38063267ecfbcb76c4811148c9be9b6f4ba1b83b0370e29471d5e2f",
+    "latest_episode_path.csv": "cb76a6ff8d47ad117141b3c8fd8708e7a80ec4b6306d6f7fad788d7abc593dd2",
+    "latest_matched_entry.csv": "a816a2322c88670caf45e69674be774eaa9dbb0c508e15bbd1795b171db4c5e7",
+    "rules.csv": "1a83824fba646afcb6cb473d617cdecd83f3954139a6795c3dd1832e96f4bcaf"
+  }
+}

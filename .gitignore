@@ -5,14 +5,17 @@ __pycache__/
 *.pyo
 *.pyd
 
-tqqq-dashboard/__pycache__/
-tqqq-dashboard/user_state.json
-tqqq-dashboard/decision_journal.jsonl
-research_reports/debug/
-tqqq-dashboard/app.js
-tqqq-dashboard/index.html
-tqqq-dashboard/styles.css
 
 battery-report.html
 adafruit-circuitpython-adafruit_qtpy_esp32s3_nopsram-en_US-10.1.4.uf2
 read_serial.py
+
+# Workspace runtime state
+local/*
+!local/README.md
+data/*
+!data/README.md
+*.egg-info/
+.venv/
+reports/debug/
+reports/play_the_dip/debug/
