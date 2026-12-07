@@ -1,0 +1,14 @@
+{
+  "last_page": "play_the_dip",
+  "pages": {
+    "play_the_dip": {
+      "sma_window": 200,
+      "upper_band_pct": 1.0,
+      "lower_band_pct": -1.0,
+      "defensive_asset": "VOO",
+      "operating_policy": "baseline",
+      "account_value": 100000.0,
+      "current_tqqq_pct": 0.0
+    }
+  }
+}

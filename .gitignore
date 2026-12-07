@@ -19,3 +19,5 @@ data/*
 .venv/
 reports/debug/
 reports/play_the_dip/debug/
+!local/decision_journal.jsonl
+!local/user_state.json
